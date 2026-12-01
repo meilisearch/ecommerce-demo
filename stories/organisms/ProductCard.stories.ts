@@ -1,9 +1,23 @@
 import { Meta, StoryObj } from '@storybook/vue3'
-import { ratingArgType } from '../molecules/StarRating.stories'
 import ProductCard from '~/components/organisms/ProductCard.vue'
-import products from '~/database/data.json'
+import type { Product } from '~/types'
 
-const sample = products[1]
+// First product of database/dataset.jsonl, inlined so the story does not
+// depend on a generated data file.
+const sample: Product = {
+  id: '14939',
+  productDisplayName: 'Status Quo Men Solid Beige Shorts',
+  brandName: 'Status Quo',
+  price: 1699,
+  imageUrls: {
+    default: 'http://assets.myntassets.com/v1/images/style/properties/a8b0bb2e5c2dd232647d0da89de502f7_images.jpg'
+  },
+  masterCategory: 'Apparel',
+  subCategory: 'Bottomwear',
+  gender: 'Men',
+  baseColour: 'Beige',
+  usage: 'Casual'
+}
 
 const meta: Meta<typeof ProductCard> = {
   component: ProductCard,
@@ -14,16 +28,8 @@ const meta: Meta<typeof ProductCard> = {
       <ProductCard v-bind="args" />
     `
   }),
-  argTypes: {
-    rating: ratingArgType
-  },
   args: {
-    name: sample.title,
-    brand: sample.brand,
-    price: sample.price,
-    rating: sample.rating,
-    reviewsCount: sample.reviews_count,
-    imageUrl: sample.images[0]
+    product: sample
   }
 }
 
